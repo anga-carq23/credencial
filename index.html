@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Credenciales ESIME-IPN</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#764ba2">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Generador de Credenciales ESIME-IPN</h1>
+        
+        <div class="form-container">
+            <form id="credentialForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez García">
+                </div>
+                
+                <div class="form-group">
+                    <label for="boleta">Número de Boleta:</label>
+                    <input type="text" id="boleta" name="boleta" required pattern="[0-9]+" title="Solo números" placeholder="Ej: 2022630123">
+                </div>
+
+                <div class="form-group">
+                    <label for="matricula">Matrícula:</label>
+                    <input type="text" id="matricula" name="matricula" required placeholder="Ej: 1CM16" value="1CM16">
+                </div>
+
+                <div class="form-group">
+                    <label for="puesto">Puesto:</label>
+                    <input type="text" id="puesto" name="puesto" required placeholder="Analista de datos" value="Analista de datos">
+                </div>
+                
+                <div class="form-group">
+                    <label for="foto">Foto del Usuario:</label>
+                    <input type="file" id="foto" name="foto" accept="image/*" required>
+                    <small>Recomendado: Foto tipo credencial (formato vertical)</small>
+                </div>
+                
+                <button type="submit">Generar Credencial</button>
+            </form>
+        </div>
+
+        <div id="credentialPreview" class="credential-container" style="display: none;">
+            <h2>Vista Previa de la Credencial</h2>
+            
+            <!-- Lado frontal -->
+            <div class="credential front" id="credentialFront">
+                <div class="credential-header">
+                    <img src="ipn.png" alt="IPN Logo" class="logo-ipn">
+                    <div class="header-text">
+                        <h4>INSTITUTO POLITÉCNICO NACIONAL</h4>
+                    </div>
+                    <img src="esime.png" alt="ESIME Logo" class="logo-esime">
+                </div>
+                
+                <div class="credential-body">
+                    <div class="photo-section">
+                        <div class="photo-container">
+                            <img id="userPhoto" src="" alt="Foto del usuario">
+                        </div>
+                    </div>
+                    
+                    <div class="user-info">
+                        <h3 id="userName"></h3>
+                        <p class="puesto-text" id="userPuesto"></p>
+                        <div class="info-grid">
+                            <p class="boleta-text">Boleta: <span id="userBoleta"></span></p>
+                            <p class="matricula-text" id="userMatricula"></p>
+                        </div>
+                        <div class="dates-section">
+                            <p class="expedicion-text">Exp: <span id="fechaExpedicion"></span></p>
+                            <p class="vigencia-text">Vig: <span id="fechaVigencia"></span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="spacer"></div>
+                </div>
+                
+                <div class="barcode-container">
+                    <canvas id="barcode"></canvas>
+                </div>
+                
+                <div class="security-elements">
+                    <div class="hologram-effect"></div>
+                    <div class="pattern-bg"></div>
+                </div>
+            </div>
+            
+            <div class="download-buttons">
+                <button onclick="downloadCredential('front')">📄 Descargar PNG</button>
+                <button onclick="downloadPDF()">📋 Descargar PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Generador de Credenciales ESIME-IPN | Desarrollado para uso estudiantil</p>
+        <p><small>Nota: Esta herramienta es para fines educativos y de práctica únicamente.</small></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
